@@ -23,6 +23,9 @@ export function SiteFooter() {
           >
             LinkedIn
           </a>
+          <Link href="/admin" className="text-muted-foreground/50 hover:text-foreground">
+            Admin
+          </Link>
         </div>
       </div>
     </footer>
