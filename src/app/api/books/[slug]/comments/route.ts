@@ -22,7 +22,7 @@ export async function POST(
   { params }: { params: Promise<{ slug: string }> }
 ) {
   const { slug } = await params;
-  if (!getBookBySlug(slug)) {
+  if (!(await getBookBySlug(slug))) {
     return NextResponse.json({ error: "Unknown book" }, { status: 404 });
   }
 

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
-import { books } from "@/lib/books";
+import { getAllBooks } from "@/lib/books";
 import { ReadingListClient } from "./reading-list-client";
+
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "Reading List",
@@ -8,7 +10,9 @@ export const metadata: Metadata = {
     "Curated books on leadership, emergency management, and self-care from David Parnell.",
 };
 
-export default function ReadingListPage() {
+export default async function ReadingListPage() {
+  const books = await getAllBooks();
+
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
       <p className="text-sm font-medium uppercase tracking-wide text-accent">Reading List</p>

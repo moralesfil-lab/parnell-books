@@ -3,10 +3,13 @@ import Link from "next/link";
 import { ArrowRight, BookOpen, ShieldCheck, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { BookCard } from "@/components/book-card";
-import { books, categories } from "@/lib/books";
+import { getAllBooks, getFeaturedBook, categories } from "@/lib/books";
 
-export default function Home() {
-  const featured = books.find((b) => b.slug === "call-sign-chaos-learning-to-lead") ?? books[0];
+export const revalidate = 300;
+
+export default async function Home() {
+  const books = await getAllBooks();
+  const featured = (await getFeaturedBook()) ?? books[0];
   const picks = books.slice(0, 4);
 
   return (
@@ -84,26 +87,28 @@ export default function Home() {
       </section>
 
       {/* Featured book */}
-      <section className="border-t border-border/60 bg-secondary/30">
-        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_2fr] lg:items-center">
-          <div className="mx-auto w-40 sm:w-48 lg:mx-0">
-            <BookCard book={featured} />
+      {featured && (
+        <section className="border-t border-border/60 bg-secondary/30">
+          <div className="mx-auto grid max-w-6xl gap-8 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_2fr] lg:items-center">
+            <div className="mx-auto w-40 sm:w-48 lg:mx-0">
+              <BookCard book={featured} />
+            </div>
+            <div className="space-y-4">
+              <p className="text-sm font-medium uppercase tracking-wide text-accent">
+                Currently recommending
+              </p>
+              <h2 className="font-heading text-2xl font-semibold sm:text-3xl">
+                {featured.title}
+              </h2>
+              <p className="text-muted-foreground">{featured.author}</p>
+              <p className="max-w-xl text-base leading-relaxed">{featured.blurb}</p>
+              <Button variant="outline" render={<Link href={`/reading-list/${featured.slug}`} />}>
+                Read more &amp; join the discussion <ArrowRight className="ml-1 size-4" />
+              </Button>
+            </div>
           </div>
-          <div className="space-y-4">
-            <p className="text-sm font-medium uppercase tracking-wide text-accent">
-              Currently recommending
-            </p>
-            <h2 className="font-heading text-2xl font-semibold sm:text-3xl">
-              {featured.title}
-            </h2>
-            <p className="text-muted-foreground">{featured.author}</p>
-            <p className="max-w-xl text-base leading-relaxed">{featured.blurb}</p>
-            <Button variant="outline" render={<Link href={`/reading-list/${featured.slug}`} />}>
-              Read more &amp; join the discussion <ArrowRight className="ml-1 size-4" />
-            </Button>
-          </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* CTA */}
       <section className="mx-auto max-w-6xl px-4 py-16 text-center sm:px-6">

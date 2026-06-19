@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import { books, getBookBySlug } from "@/lib/books";
+import { getAllBooks, getBookBySlug } from "@/lib/books";
 import { bookshopUrl, amazonUrl } from "@/lib/book-links";
 import { BookCover } from "@/components/book-cover";
 import { CategoryBadge } from "@/components/category-badge";
@@ -11,7 +11,10 @@ import { Separator } from "@/components/ui/separator";
 import { ReactionButton } from "@/components/reaction-button";
 import { CommentsSection } from "@/components/comments-section";
 
-export function generateStaticParams() {
+export const revalidate = 300;
+
+export async function generateStaticParams() {
+  const books = await getAllBooks().catch(() => []);
   return books.map((b) => ({ slug: b.slug }));
 }
 
@@ -21,7 +24,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const book = getBookBySlug(slug);
+  const book = await getBookBySlug(slug);
   if (!book) return {};
   return {
     title: `${book.title} — David Parnell's Reading List`,
@@ -35,7 +38,7 @@ export default async function BookPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const book = getBookBySlug(slug);
+  const book = await getBookBySlug(slug);
   if (!book) notFound();
 
   return (
