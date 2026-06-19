@@ -9,44 +9,6 @@ export const metadata: Metadata = {
     "Crisis management and business continuity leader, retired FBI Special Agent, and U.S. Marine.",
 };
 
-const timeline = [
-  {
-    period: "1993 – 1997",
-    role: "Non-Commissioned Officer",
-    org: "United States Marine Corps",
-    detail:
-      "Managed administrative functions including personnel records, documentation, scheduling, support, compliance, and mentoring junior staff at Marine Corps Air Ground Combat Center, CA.",
-  },
-  {
-    period: "2002 – 2004",
-    role: "Process Control Analyst",
-    org: "Las Vegas Valley Water District",
-    detail:
-      "Oversaw control systems for water treatment and distribution, including SCADA system monitoring, process optimization, troubleshooting, and regulatory compliance.",
-  },
-  {
-    period: "2004 – 2025",
-    role: "Special Agent",
-    org: "Federal Bureau of Investigation",
-    detail:
-      "21 years in the San Francisco Bay Area focused on crisis management and security operations, special events coordination, and reputation management.",
-  },
-  {
-    period: "Apr 2025 – Jun 2026",
-    role: "Manager, Global Security Operations & Intelligence",
-    org: "Roblox",
-    detail:
-      "Led global security operations, travel risk intelligence, GSOC modernization, and security intelligence functions supporting Roblox's global workforce and facilities.",
-  },
-  {
-    period: "Jun 2026 – Present",
-    role: "Manager, Crisis & Business Continuity",
-    org: "Roblox Global Security",
-    detail:
-      "Responsible for crisis management, business continuity, emergency preparedness, and incident response programs supporting Roblox's global operations.",
-  },
-];
-
 export default function AboutPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6">
@@ -106,21 +68,6 @@ export default function AboutPage() {
       >
         Connect on LinkedIn <ArrowUpRight className="size-3.5" />
       </Link>
-
-      <h2 className="mt-16 font-heading text-2xl font-semibold">Career timeline</h2>
-      <ol className="mt-8 space-y-8 border-l border-border/60 pl-6">
-        {timeline.map((item) => (
-          <li key={item.period} className="relative">
-            <span className="absolute -left-[1.95rem] top-1.5 size-2.5 rounded-full bg-accent" />
-            <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-              {item.period}
-            </p>
-            <p className="mt-1 font-heading text-lg font-medium">{item.role}</p>
-            <p className="text-sm text-muted-foreground">{item.org}</p>
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed">{item.detail}</p>
-          </li>
-        ))}
-      </ol>
     </div>
   );
 }
