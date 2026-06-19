@@ -23,9 +23,20 @@ const fraunces = Fraunces({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://parnell-books.vercel.app"),
   title: "David Parnell | Crisis Management & Leadership Reading List",
   description:
     "Curated book recommendations on leadership, emergency management, and self-care from David Parnell — retired FBI Special Agent and crisis management leader.",
+  openGraph: {
+    title: "David Parnell | Crisis Management & Leadership Reading List",
+    description:
+      "Curated book recommendations on leadership, emergency management, and self-care from David Parnell.",
+    images: ["/david-parnell.jpg"],
+  },
+  twitter: {
+    card: "summary",
+    images: ["/david-parnell.jpg"],
+  },
 };
 
 export default function RootLayout({

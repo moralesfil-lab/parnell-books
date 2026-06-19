@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
@@ -49,14 +50,26 @@ const timeline = [
 export default function AboutPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6">
-      <p className="text-sm font-medium uppercase tracking-wide text-accent">About</p>
-      <h1 className="mt-2 font-heading text-4xl font-semibold tracking-tight sm:text-5xl">
-        David Parnell
-      </h1>
-      <p className="mt-4 text-lg text-muted-foreground">
-        Crisis Management &amp; Business Continuity Leader &middot; Global Security &amp;
-        Emergency Management &middot; Retired FBI Special Agent
-      </p>
+      <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:gap-8">
+        <Image
+          src="/david-parnell.jpg"
+          alt="David Parnell"
+          width={120}
+          height={120}
+          className="size-28 shrink-0 rounded-2xl border border-border/60 object-cover sm:size-32"
+          priority
+        />
+        <div>
+          <p className="text-sm font-medium uppercase tracking-wide text-accent">About</p>
+          <h1 className="mt-2 font-heading text-4xl font-semibold tracking-tight sm:text-5xl">
+            David Parnell
+          </h1>
+          <p className="mt-4 text-lg text-muted-foreground">
+            Crisis Management &amp; Business Continuity Leader &middot; Global Security &amp;
+            Emergency Management &middot; Retired FBI Special Agent
+          </p>
+        </div>
+      </div>
 
       <div className="mt-8 space-y-4 text-base leading-relaxed">
         <p>

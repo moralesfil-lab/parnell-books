@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, BookOpen, ShieldCheck, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -15,9 +16,19 @@ export default function Home() {
         <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_top_right,_var(--accent)/12%,_transparent_60%)]" />
         <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-[1.2fr_1fr] lg:items-center">
           <div className="space-y-6">
-            <span className="inline-flex items-center rounded-full border border-border/60 bg-secondary/60 px-3 py-1 text-xs font-medium text-muted-foreground">
-              Retired FBI Special Agent &middot; Crisis &amp; Business Continuity, Roblox
-            </span>
+            <div className="flex items-center gap-3">
+              <Image
+                src="/david-parnell.jpg"
+                alt="David Parnell"
+                width={44}
+                height={44}
+                className="size-11 rounded-full border border-border/60 object-cover"
+                priority
+              />
+              <span className="inline-flex items-center rounded-full border border-border/60 bg-secondary/60 px-3 py-1 text-xs font-medium text-muted-foreground">
+                Retired FBI Special Agent &middot; Crisis &amp; Business Continuity, Roblox
+              </span>
+            </div>
             <h1 className="font-heading text-4xl font-semibold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
               Books on leadership, crisis, and resilience —
               <span className="text-accent"> worth your time.</span>
